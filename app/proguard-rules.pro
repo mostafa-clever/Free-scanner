@@ -1,0 +1,1 @@
+-keep class com.bookscan.local.nativeengine.NativeScanner { *; }
