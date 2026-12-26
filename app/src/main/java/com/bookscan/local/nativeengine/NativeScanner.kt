@@ -20,15 +20,17 @@ object NativeScanner {
         System.loadLibrary("bookscan_engine")
     }
 
-    external fun detectCurvedMeshNative(srcBitmap: Bitmap): FloatArray
+    external fun detectLiveQuadYPlane(yBytes: ByteArray, width: Int, height: Int): FloatArray
+
+    external fun detectSmartQuadBitmap(srcBitmap: Bitmap): FloatArray
 
     external fun processPageNative(
         srcBitmap: Bitmap,
         dstBitmap: Bitmap,
-        curvedMeshArr: FloatArray,
+        quad10Arr: FloatArray,
         spineX: Float,
         isBookMode: Boolean,
-        curveArch: Float,
+        extraCurveArch: Float,
         deskewDeg: Float,
         filterMode: Int,
         shadowRemove: Boolean,

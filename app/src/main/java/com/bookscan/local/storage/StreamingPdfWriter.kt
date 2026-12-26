@@ -9,6 +9,9 @@ import java.io.OutputStream
 object StreamingPdfWriter {
 
     fun writePdf(jpegFiles: List<File>, outStream: OutputStream) {
+        val validFiles = jpegFiles.filter { it.exists() && it.length() > 0L }
+        require(validFiles.isNotEmpty()) { "No valid pages to export" }
+
         val out = BufferedOutputStream(outStream, 64 * 1024)
         val offsets = mutableListOf<Long>()
         var bytesWritten = 0L
@@ -27,7 +30,7 @@ object StreamingPdfWriter {
 
         writeStr("%PDF-1.4\n%\u00FF\u00FF\u00FF\u00FF\n")
 
-        val count = jpegFiles.size
+        val count = validFiles.size
         val pageObjIds = (0 until count).map { 5 + it * 3 }
 
         startObj(1)
@@ -40,7 +43,7 @@ object StreamingPdfWriter {
         val copyBuf = ByteArray(32 * 1024)
         val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
 
-        jpegFiles.forEachIndexed { idx, file ->
+        validFiles.forEachIndexed { idx, file ->
             BitmapFactory.decodeFile(file.absolutePath, boundsOpts)
             val w = boundsOpts.outWidth.coerceAtLeast(1)
             val h = boundsOpts.outHeight.coerceAtLeast(1)
